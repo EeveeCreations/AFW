@@ -26,12 +26,17 @@ from __future__ import print_function
 import numpy as np
 import matplotlib.pyplot as plt
 import librosa
+import soundfile as sf
 
 import librosa.display
 
 #############################################
 # Load an example with vocals.
-y, sr = librosa.load('audio/Cheese_N_Pot-C_-_16_-_The_Raps_Well_Clean_Album_Version.mp3', duration=120)
+filename = "audio/Cheese_N_Pot-C_-_16_-_The_Raps_Well_Clean_Album_Version.mp3"
+filename_01 = "./audio/track04_sour_le_vent.mp3"
+file = filename # Chaneg to sperated varibale  beacuse of later    wav file saving
+
+y, sr = librosa.load(file, duration=120)
 
 
 # And compute the spectrogram magnitude and phase
@@ -95,6 +100,14 @@ mask_v = librosa.util.softmask(S_full - S_filter,
 
 S_foreground = mask_v * S_full
 S_background = mask_i * S_full
+
+### Save the Files
+
+y_foreground = librosa.istft(S_foreground * phase)
+y_background = librosa.istft(S_background * phase)
+
+sf.write("vocals_separated"+file.split(".")[0]+".wav", y_foreground, sr)
+sf.write("instrumental_separated"+file.split(".")[0]+".wav", y_background, sr)
 
 
 ##########################################

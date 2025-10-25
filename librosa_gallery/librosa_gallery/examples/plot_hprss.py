@@ -24,7 +24,18 @@ import librosa.display
 
 ########################
 # Load the example clip.
-y, sr = librosa.load('audio/Karissa_Hobbs_-_09_-_Lets_Go_Fishin.mp3', offset=40, duration=10)
+filename = "audio/Kevin_MacLeod_-_Vibe_Ace.mp3"
+filename_01 = "audio/track01_ErosRamazotti.mp3"
+y, sr = librosa.load(filename_01, offset=40, duration=10)
+
+
+######################### Pre-proccess the audio
+y = librosa.util.normalize(y)
+y = librosa.effects.preemphasis(y)
+
+############## Apply apramters to the HPPS  directly
+y_harmonic, y_percussive = librosa.effects.hpss(y, margin=(2.0, 1.0), kernel_size=51, power=2.0)  ##  To be played around with
+
 
 
 ###############################################
